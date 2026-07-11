@@ -1,0 +1,15 @@
+{
+  "name": "products-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "user",
+    "database.password": "password",
+    "database.dbname": "products_db",
+    "topic.prefix": "pg-server",
+    "plugin.name": "pgoutput",
+    "table.include.list": "public.products",
+    "tombstones.on.delete": "true"
+  }
+}
