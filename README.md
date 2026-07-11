@@ -86,36 +86,36 @@ graph LR
 Manages the primary data source (PostgreSQL).
 
 #### 1. Create a Product
-```http
-POST /api/products
-Content-Type: application/json
-
-{
-  "name": "Wireless Keyboard",
-  "price": 49.99,
-  "category": "Electronics",
-  "stock": 100
-}
+```bash
+curl -X POST http://localhost:8080/api/products \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Wireless Keyboard",
+    "price": 49.99,
+    "category": "Electronics",
+    "stock": 100
+  }'
 ```
 **Response (201 Created)**
 
 #### 2. Update a Product
-```http
-PUT /api/products/:id
-Content-Type: application/json
-
-{
-  "name": "Wireless Keyboard Pro",
-  "price": 59.99,
-  "category": "Electronics",
-  "stock": 85
-}
+```bash
+# Replace 1 with the actual product ID
+curl -X PUT http://localhost:8080/api/products/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Wireless Keyboard Pro",
+    "price": 59.99,
+    "category": "Electronics",
+    "stock": 85
+  }'
 ```
 **Response (200 OK)**
 
 #### 3. Soft Delete a Product
-```http
-DELETE /api/products/:id
+```bash
+# Replace 1 with the actual product ID
+curl -X DELETE http://localhost:8080/api/products/1
 ```
 **Response (204 No Content)** - Sets the `deleted_at` timestamp.
 
@@ -127,21 +127,21 @@ Serves the read model (MongoDB) and manages the Kafka consumer.
 
 #### 1. Search Products
 Performs a full-text search across product names and categories.
-```http
-GET /api/products/search?query=Keyboard
+```bash
+curl -X GET "http://localhost:8081/api/products/search?query=Keyboard"
 ```
 **Response (200 OK):** Returns an array of matched products.
 
 #### 2. Get Products by Category
-```http
-GET /api/products/category/Electronics
+```bash
+curl -X GET http://localhost:8081/api/products/category/Electronics
 ```
 **Response (200 OK):** Returns an array of products in the specified category.
 
 #### 3. Get Sync Status
 Monitors the health and metrics of the Kafka consumer.
-```http
-GET /api/sync/status
+```bash
+curl -X GET http://localhost:8081/api/sync/status
 ```
 **Response (200 OK):**
 ```json
@@ -154,8 +154,8 @@ GET /api/sync/status
 
 #### 4. Reset Consumer Offset
 Forces the consumer to replay all events from the beginning of the topic, completely rebuilding the read model.
-```http
-POST /api/sync/reset
+```bash
+curl -X POST http://localhost:8081/api/sync/reset
 ```
 **Response (202 Accepted)**
 
